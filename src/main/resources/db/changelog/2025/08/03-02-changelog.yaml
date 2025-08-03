@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-admin-user
+      author: Igor Shmakov
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - sql:
+            splitStatements: true
+            sql: insert into "user" (id, username, email, password, is_blocked) values ('c61b6254-50ea-4151-b84c-ec697c67bdc8', 'admin', '123@123.ru', 'admin', false)
+  - changeSet:
+      id: add_link-user-role
+      author: Igor Shmakov
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - sql:
+            splitStatements: true
+            sql: insert into user_roles(user_id, roles) values ('c61b6254-50ea-4151-b84c-ec697c67bdc8', 'ROLE_ADMIN')

@@ -1,0 +1,83 @@
+databaseChangeLog:
+  - changeSet:
+      id: add--columns-to-card
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: card_mask
+                  remarks: Маска карты
+                  type: VARCHAR(255)
+              - column:
+                  name: created_at
+                  type: DATETIME
+              - column:
+                  name: update_at
+                  type: DATETIME
+            tableName: card
+  - changeSet:
+      id: add-column-to-user
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  name: is_blocked
+                  remarks: Заблокирован ли пользователь
+                  type: BOOLEAN
+            tableName: user
+  - changeSet:
+      id: add-constraint-to-user
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addNotNullConstraint:
+            columnDataType: VARCHAR(255)
+            columnName: password
+            tableName: user
+            validate: true
+  - changeSet:
+      id: drop-columns-from-user-roles
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - dropColumn:
+            columnName: roles
+            tableName: user_roles
+  - changeSet:
+      id: add-column-to-user-roles
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addColumn:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    validateNullable: true
+                  name: roles
+                  type: VARCHAR(255)
+            tableName: user_roles
+  - changeSet:
+      id: modify-column-card
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - modifyDataType:
+            columnName: status
+            newDataType: VARCHAR(255)
+            tableName: card
+  - changeSet:
+      id: add-constraint-to-user-username
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addNotNullConstraint:
+            columnDataType: VARCHAR(255)
+            columnName: username
+            tableName: user
+            validate: true
+

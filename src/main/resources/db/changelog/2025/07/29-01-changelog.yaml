@@ -1,0 +1,156 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-table-bank-transcation
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  name: action_type
+                  type: VARCHAR(255)
+              - column:
+                  name: action_date
+                  type: DATETIME
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_bank_transcation
+                  name: user_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_bank_transcation
+                  name: card_id
+                  type: UUID
+            tableName: bank_transcation
+  - changeSet:
+      id: create-table-card
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_card
+                  name: id
+                  type: UUID
+              - column:
+                  name: card_number
+                  remarks: Номер карты
+                  type: VARCHAR(255)
+              - column:
+                  name: user_id
+                  type: UUID
+              - column:
+                  name: validity_мonth
+                  remarks: Срок действия месяц
+                  type: VARCHAR(255)
+              - column:
+                  name: validity_year
+                  remarks: Срок действия год
+                  type: VARCHAR(255)
+              - column:
+                  name: status
+                  remarks: Статус активности карты
+                  type: VARCHAR(50)
+              - column:
+                  name: balance
+                  remarks: Баланс карты
+                  type: DECIMAL
+            tableName: card
+  - changeSet:
+      id: create-table-user
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_user
+                  name: id
+                  type: UUID
+              - column:
+                  name: username
+                  type: VARCHAR(255)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: email
+                  type: VARCHAR(255)
+              - column:
+                  name: password
+                  type: VARCHAR(255)
+            tableName: user
+  - changeSet:
+      id: create-table-use-roles
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: user_id
+                  type: UUID
+              - column:
+                  constraints:
+                    nullable: false
+                  name: roles
+                  type: SMALLINT
+            tableName: user_roles
+  - changeSet:
+      id: add-foreign-key-bank-transcation-cardid
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: card_id
+            baseTableName: bank_transcation
+            constraintName: FK_BANK_TRANSCATION_ON_CARD
+            referencedColumnNames: id
+            referencedTableName: card
+  - changeSet:
+      id: add-foreign-key-bank-transcation-userid
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: user_id
+            baseTableName: bank_transcation
+            constraintName: FK_BANK_TRANSCATION_ON_USER
+            referencedColumnNames: id
+            referencedTableName: user
+  - changeSet:
+      id: add-foreign-key-card-userid
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: user_id
+            baseTableName: card
+            constraintName: FK_CARD_ON_USER
+            referencedColumnNames: id
+            referencedTableName: user
+  - changeSet:
+      id: add-foreign-user-roles-userid
+      author: Igor
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: user_id
+            baseTableName: user_roles
+            constraintName: fk_user_roles_on_user
+            referencedColumnNames: id
+            referencedTableName: user
+
